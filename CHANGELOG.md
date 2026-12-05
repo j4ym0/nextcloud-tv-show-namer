@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.2.0
+  Add organise into folders when updateing filenames
+  styling changes in the settings
+  repopulate list on file naming structure change
+  submit input box on enter
+  translation updates
+
 ## v1.1.0
   translation updates
   tested on nextcloud 30-35
