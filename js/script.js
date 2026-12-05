@@ -1,4 +1,5 @@
 (function () {
+
   var baseUrl = OC.generateUrl('/apps/tvshownamer');
   var can = document.getElementById('display-can');
   var loader = document.getElementById('loading-can');
@@ -13,7 +14,9 @@
 //      setTimeout(function() { checkElForCallback(el, callback);}, 100);
     }
   };
-
+  var callbacks = {
+    render: render,
+  }
 
   function render(data) {
     var hide_matching = $('#hide_matching').prop('checked');
@@ -26,7 +29,7 @@
         r += '<table class="file_list">';
         r += build_file_list_header();
         for(var i in data.files) {
-          r += build_file_list(data.files[i],hide_matching);
+          r += build_file_list(data.files[i], hide_matching);
         }
         r+='</table>';
         can.innerHTML=r;
@@ -91,11 +94,11 @@
   }
   function build_file_list(item, hide){
     var tk = '<input id="select-files-'+item.file_id+'" data-fileid="'+item.file_id+'" data-filepath="'+item.path+'" type="checkbox" class="selectCheckBox checkbox select-file"><label for="select-files-'+item.file_id+'"><span class="hidden-visually">'+t('tvshownamer', 'Select')+'</span></label>';
-    var tb = '<button class="primary" id="confirm" data-fileid="'+item.file_id+'" data-filepath="'+item.path+'">'+t('tvshownamer', 'Update')+'</button>';
+    var tb = '<button class="primary" id="confirm" data-fileid="'+item.file_id+'" data-new_show_name="'+item.new_show_name+'" data-new_season_number="'+item.new_season_number+'" data-filepath="'+item.path+'">'+t('tvshownamer', 'Update')+'</button>';
     var tn = '<span class="from">'+item.name+'</span> > <span class="to">'+item.new_name+'</span>';
     var match = 'false';
     var hideit = '';
-    if (item.name === item.new_name){tk = '<div class="icon-checkmark"></div>'; tb = '';tn = '<span class="to">'+item.name+'</span>'; match= match ? 'true' : 'false'; hideit = hide ? ' hidden' : '';}
+    if (item.name === item.new_name && item.correct_organise_folder !== false){tk = '<div class="icon-checkmark"></div>'; tb = '';tn = '<span class="to">'+item.name+'</span>'; match= match ? 'true' : 'false'; hideit = hide ? ' hidden' : '';}
     if (item.new_name == '' ||  item.new_name === undefined){tk = '<div class="icon-unknown" title="'+t('tvshownamer', 'Episode not found')+'"></div>'; tb = '';tn = '<span class="from">'+item.name+'</span>';}
     return '<tr class="file'+hideit+'" data-fileid="'+item.file_id+'" data-filepath="'+item.path+'" data-match="'+match+'" id="file'+item.file_id+'">'+
     '<td class="selection">' + tk + '</td>' +
@@ -157,7 +160,8 @@
     $('#file'+id+' .selection').html('<div class="icon-loading-small"></div>');
     $(t).css("visibility", "hidden");
     $(t).removeClass('primary');
-    get_data('rename', {'file_id' : id, 'new_name' : $('#file'+id+' .to').text(), 'file_path' : file_path}, render, false);
+    get_data('rename', {'file_id' : id, 'new_name' : $('#file'+id+' .to').text(), 'file_path' : file_path, 
+          'scan_folder' : $('a.reload').data('path'), 'new_show_name' : $(t).data('new_show_name'), 'new_season_number' : $(t).data('new_season_number')}, render, false);
   }
   function select_file(){
     var s = $('input.select-file').filter(':checked').length;
@@ -194,7 +198,9 @@
       if (current_posts < 6){
         var id = items[i].id;
         var file_path = items[i].file_name;
-        get_data('rename', {'file_id' : id, 'new_name' : $('#file'+id+' .to').text(), 'file_path' : file_path}, render, false);
+        get_data('rename', {'file_id' : id, 'new_name' : $('#file'+id+' .to').text(), 'file_path' : file_path, 
+            'scan_folder' : $('a.reload').data('path'), 'new_show_name' : $('#file'+id+' #confirm').data('new_show_name'), 
+            'new_season_number' : $('#file'+id+' #confirm').data('new_season_number')}, render, false);
         i++;
       }
       setTimeout(submit_selected_items, 50, items ,i);
@@ -273,7 +279,7 @@ function setSelectedValue(selectId, valueToSet) {
       },
       dataType: "json",
       beforeSend: function() {if(l){hide_loading(false);}},
-      success: function(data) {callback(data);},
+      success: function(data) {runCallbacks(callback, data);},
       complete: function() {if(l){hide_loading(true);}current_posts--;}
      });
    }else{
@@ -286,10 +292,21 @@ function setSelectedValue(selectId, valueToSet) {
       type: "POST",
       data: JSON.stringify(params),
       beforeSend: function() {if(l){hide_loading(false);}},
-      success: function(data) {callback(data);},
+      success: function(data) {runCallbacks(callback, data);},
       complete: function() {if(l){hide_loading(true);}current_posts--;}
      });
    }
+  }
+  function runCallbacks(callback, data) {
+    if (typeof callback === 'function') {callback(data); }
+    if (data && typeof data.callback === 'string'){
+      if (typeof callbacks[data.callback] === 'function') {
+        callbacks[data.callback](data);
+      }
+      if (data.callback === 'rescan'){
+        get_data('scan', {'scan_folder' : $('a.reload').data('path'), 'datasource': datasource}, render);
+      }
+    }
   }
   $("#scanfolder").on("click", function(e) {
     OC.dialogs.filepicker('Select folder to scan', scanFolderCallback, false, ['httpd/unix-directory'] , false, OC.dialogs.FILEPICKER_TYPE_CHOOSE);
@@ -299,6 +316,15 @@ function setSelectedValue(selectId, valueToSet) {
   });
   $("#file_name_structure").focusout(function(e) {
     get_data('save_setting', {'setting' : 'file_name_structure', 'data' : $('#file_name_structure').val()}, message, false);
+  });
+  $("#organise_folder_name").focusout(function(e) {
+    get_data('save_setting', {'setting' : 'organise_folder_name', 'data' : $('#organise_folder_name').val()}, message, false);
+  });
+  $('.submit-on-enter').on('keydown', function (e) {
+    if (e.key === 'Enter' && !e.isComposing) {
+      e.preventDefault();
+      $(this).blur();   // fires your existing focusout save handlers
+    }
   });
   $(document).ready(function () {
     setSelectedValue("preferred_language", $('#preferred_language').data('selected-value'));

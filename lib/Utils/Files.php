@@ -41,7 +41,7 @@ class Files {
   /**
   * return file info
   * @param path $path of the file
-  * @since 0.0.1
+  * @since 0.0.1 updates 1.2.0
   * @return results of search
   */
 
@@ -68,11 +68,11 @@ class Files {
   * @param DS $ds instance
   * @param file_name_structure $file_name_structure
   * @param lang $lang language to search - added 0.6.0
-  * @since 0.0.1
+  * @since 0.0.1, updated 1.2.0
   * @return none
   */
 
-  public static function matchFilesToEpisodes(&$collection, &$DS, $file_name_structure = null, $lang = 'en') {
+  public static function matchFilesToEpisodes(&$collection, &$DS, $file_name_structure = null, $folder_structure = null, $lang = 'en') {
     #check for empty-Collection
     if (is_null($collection['files'])){return false;}
     # loop though all the files in the collection
@@ -108,6 +108,14 @@ class Files {
         if ($episode_number > -1){
           #set the episode name
           $collection['files'][$i]['new_name'] = self::filePathEncode($collection['show_info']['name'], substr($collection['show_info']['first_air_date'],0,4), $matches['seasonnumber'], $matches['episodenumberstart'], $epilist['episodes'][$episode_number]['name'], $matches['extention'], $file_name_structure);
+          $collection['files'][$i]['new_show_name'] = $collection['show_info']['name'];
+          $collection['files'][$i]['new_season_number'] = (int)$matches['seasonnumber'];
+          $collection['files'][$i]['correct_organise_folder'] = true;
+          if (! is_null($folder_structure)){
+            if ($collection['files'][$i]['path'] != $collection['path'] . "/" . self::folderEncode($collection['files'][$i]['new_show_name'], $collection['files'][$i]['new_season_number'], $folder_structure)){
+              $collection['files'][$i]['correct_organise_folder'] = false;
+            }
+          }
         }
       }else{
         $collection['files'][$i]['seriesname'] = '';
@@ -116,6 +124,8 @@ class Files {
         $collection['files'][$i]['episodename'] = '';
         $collection['files'][$i]['ext'] = '';
         $collection['files'][$i]['new_name'] = '';
+        $collection['files'][$i]['new_show_name'] = '';
+        $collection['files'][$i]['new_season_number'] = '0';
       }
     }
 
@@ -161,6 +171,54 @@ class Files {
     $named_file = self::sanitizeString(str_ireplace(array_keys($array), array_values($array), $file_structure),'') . '.' . $file_ext;
 
     return $named_file;
+  }
+
+    /**
+  * build a folder from the info available
+  * @param title $title of the show
+  * @param season $season_number of the file
+  * @param folder_structure $folder_structure how the folder should be named
+  * @since 1.2.0
+  * @version 2
+  * @return file named a directed
+  */
+  public static function folderEncode($season_name, $season_number, $folder_structure){
+    $season_number_padded = substr('0'.$season_number, -2);
+
+    #build the episode nome from Settings
+    $array = array('{{Series_Name}}' => $season_name,
+                  '{{Season_Name}}' => $season_name,
+                  '{{Series_Number}}' => $season_number,
+                  '{{Season_Number}}' => $season_number,
+                  '{{Series_Number_Padded}}' => $season_number_padded,
+                  '{{Season_Number_Padded}}' => $season_number_padded
+                  );
+    $named_folder = self::sanitizeString(str_ireplace(array_keys($array), array_values($array), $folder_structure),'');
+    
+    # trim out spaces proceding or trailing
+    $named_folder = rtrim(ltrim($named_folder));
+    return $named_folder;
+  }
+
+  /**
+  * create a folder if it does not exsist
+  * @param str $string to be sanitized
+  * @param replace $replace character to replace the illegal char with
+  * @since 0.0.1
+  * @return string sanitized
+  */
+  public static function getOrCreateFolder(\OCP\Files\Folder $userHome, string $path): Folder {
+    $path = trim($path, '/');
+
+    try {
+      $node = $userHome->get($path);
+      if (!$node instanceof \OCP\Files\Folder) {
+        throw new \RuntimeException("$path exists but is not a folder");
+      }
+      return $node;
+    } catch (\OCP\Files\NotFoundException $e) {
+      return $userHome->newFolder($path);
+    }
   }
 
   /**

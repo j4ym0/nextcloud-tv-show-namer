@@ -5,8 +5,14 @@
 .hidden{
 	visibility: hidden;
 }
+.mar-top-10{
+	padding-top: 10px;
+}
 .mar-top-20{
 	padding-top: 20px;
+}
+.padding-right-20{
+	padding-right: 20px;
 }
 .a-right{
 	float: right;
@@ -319,6 +325,7 @@ ul.menu li a:after {
 }
 #app-settings a.help, #app-settings a{
 	float: right;
+	margin-top: 5px;
 }
 #app-settings .label-group{
 	padding-top: 10px;
@@ -351,10 +358,10 @@ ul.menu li a:after {
 #app-datasource-content .powered img{
 	float: right;
 }
-#app-datasource-content .spacer{
+#app-datasource-content .spacer, #app-settings-content .spacer{
 	border-top: solid 1px #000;
-	margin-top: 10px;
-	margin-bottom: 10px;
+	margin-top: 15px;
+	margin-bottom: 15px;
 }
 [data-themes*=light] #app-datasource-content .tvdb .powered img{
 	content:url(../img/tvdb_dark.png);

@@ -73,6 +73,18 @@ When choosing your naming structure you can mix the below variables, letters and
 
 NOTE: Any incompatible symbols will be filleted out when renaming the file.
 
+## Organise Folder Naming Guide
+
+This is used to organise files into folders under the main folder which you have just scanned. When choosing your folder structure you can use any of the below variables with your own words. To use a variable they need to be wrapped in {{}}, e.g. {{Season_Number}}, the variables are not case sensitive but anything outside is case sensitive. Variables are pretty self explanatory but referenced below.
+
+  - {{Season_Name}} - The season name as from TMDB
+  - {{Series_Name}} - Same as above
+  - {{Season_Number}} - The season number of the episode
+  - {{Series_Number}} - Same as above
+  - {{Season_Number_Padded}} - Same as above but Season '1' would be '01' and Season '10' would be '10'
+  - {{Series_Number_Padded}} - Same as above
+
+NOTE: Any incompatible symbols will be filleted out when renaming the file.
 
 ## Notes
 
