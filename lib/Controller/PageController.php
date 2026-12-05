@@ -35,12 +35,15 @@ class PageController extends Controller {
 	private $app_file_name_structure;
 	private $app_hide_matching;
 	private $hide_matching;
+	private $organise_into_folders;
+	private $organise_folder_name;
 	private $enable_tvdb;
 	private $enable_tmdb;
 	private $tvdb_active;
 	private $tmdb_active;
 	private $active_datasource;
 	public static $file_name_structure_default = '{{Season_Name}} S{{Season_Number_Padded}}E{{Episode_Number_Padded}} - {{Episode_Name}}';
+	public static $organise_folder_name_default = 'Season {{Season_Number}}';
 	public static $preferred_language_default = 'en';
 	private $l;
 
@@ -75,6 +78,13 @@ class PageController extends Controller {
 			$this->TVDB = new TVDB(Application::get_tvdb_api_key(), $tvdb_token, $this->config);
 
 			$this->hide_matching = $this->config->getUserValue($this->userId, Application::APP_ID, 'hide_matching', '');
+			$this->organise_into_folders = $this->config->getUserValue($this->userId, Application::APP_ID, 'organise_into_folders', '');
+
+			$this->organise_folder_name = $this->config->getUserValue($this->userId, Application::APP_ID, 'organise_folder_name', '');
+			if ($this->organise_folder_name == ''){
+				$this->organise_folder_name = self::$organise_folder_name_default;
+				$this->config->setUserValue($this->userId, Application::APP_ID, 'organise_folder_name', self::$organise_folder_name_default);
+			}
 			$this->file_name_structure = $this->config->getUserValue($this->userId, Application::APP_ID, 'file_name_structure', '');
 			if ($this->file_name_structure == ''){
 				$this->file_name_structure = self::$file_name_structure_default;
@@ -132,12 +142,21 @@ class PageController extends Controller {
 				break;
 			case 'file_name_structure':
 				$response['message'] = $this->l->t("Updated file naming structure");
+				$response['callback'] = 'rescan';
+				break;
+			case 'organise_folder_name':
+				$response['message'] = $this->l->t("Updated organise folder name");
+				$response['callback'] = 'rescan';
 				break;
 			case 'preferred_language':
 				$response['message'] = $this->l->t("Updated your preferred language");
 				break;
 			case 'hide_matching':
 				$response['message'] = $this->l->t("Updated your preference");
+				break;
+			case 'organise_into_folders':
+				$response['message'] = $this->l->t("Updated your preference");
+				$response['callback'] = 'rescan';
 				break;
 			case 'enable_tvdb':
 				if ($data == "checked"){
@@ -179,9 +198,13 @@ class PageController extends Controller {
 		$file_id = $this->post_data->file_id;
 		$file_path = $this->post_data->file_path;
 		$new_file_name = $this->post_data->new_name;
+		$scan_folder = $this->post_data->scan_folder;
+		$series_name = $this->post_data->new_show_name;
+		$season_number = $this->post_data->new_season_number;
 
 		# init OC Files
 		$userHome = $this->rootFolder->getUserFolder($this->userId);
+		$scan_folder = str_replace('//', '/', $scan_folder);
 		$file_path = str_replace('//', '/', $userHome->getPath() . '/' . $file_path);
 		$file = $userHome->getById($file_id);
 		$file = $file[0] ?? null;
@@ -191,7 +214,12 @@ class PageController extends Controller {
 		if($file != null && $internal_path == $file_path){
 			try{
 				# move the file and will through a error on fail
-				$file->move($internal_path . '/' . $new_file_name);
+				$new_file_location = $internal_path . '/' . $new_file_name;
+				if($this->organise_into_folders){
+					$new_episode_folder = Files::getOrCreateFolder($userHome, $scan_folder . '/' . Files::folderEncode($series_name, $season_number, $this->organise_folder_name));
+					$new_file_location = str_replace('//', '/', $new_episode_folder->getPath() . '/'. $new_file_name);
+				}
+				$file->move($new_file_location);
 				$response['success'] = true;
 				$response['action'] = 'update';
 				$response['element'] = 'file'.$file_id;
@@ -202,6 +230,8 @@ class PageController extends Controller {
 				$response['message'] = $this->l->t("File is locked or in use");
 			} catch (\OCP\Files\InvalidPathException $ex) {
 				$response['message'] = $this->l->t("File path invalid");
+			} catch (\RuntimeException $ex) {
+				$response['message'] = $ex->getMessage();
 			}
 		}else {
 			$response['message'] = $this->l->t("Unable to find file. Try to refresh");
@@ -285,7 +315,10 @@ class PageController extends Controller {
 									$response['message'] = $this->l->t("No files found");
 								}else{
 								#match the files to episodes
-									Files::matchFilesToEpisodes($response, $DS, $this->file_name_structure, $this->preferred_language);
+									if ($this->organise_into_folders === ''){
+										$this->organise_folder_name = null;
+									}
+									Files::matchFilesToEpisodes($response, $DS, $this->file_name_structure, $this->organise_folder_name, $this->preferred_language);
 
 									$response['success'] = true;
 								}
@@ -343,6 +376,8 @@ class PageController extends Controller {
 		$params =['tmdb_api_key' => $this->config->getUserValue($this->userId, Application::APP_ID, 'tmdb_api_key', ''),
 							'file_name_structure' => $this->file_name_structure,
 							'hide_matching' => $this->hide_matching,
+							'organise_into_folders' => $this->organise_into_folders,
+							'organise_folder_name' => $this->organise_folder_name,
 							'enable_tvdb' => $this->enable_tvdb,
 							'enable_tmdb' => $this->enable_tmdb,
 							'tvdb_active' => $this->tvdb_active,

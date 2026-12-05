@@ -26,7 +26,7 @@
 			<div class="label-group">
 				<label for="tmdb_api_key" title="<?php p($l->t('Search')); ?> The Movie DB <?php p($l->t('using your own personal API Key (Not required)')); ?>"><?php p($l->t('Personal API Key')); ?></label>
 				<a href="https://github.com/j4ym0/nextcloud-tv-show-namer/tree/main#getting-a-personal-api-key-for-tmdb" target="_blank" class="help"><?php p($l->t('Personal API key help')); ?></a>
-				<input type="input" id="tmdb_api_key" class="input w-100" placeholder="<?php p($l->t('Personal API key')); ?>" value="<?php p($_['tmdb_api_key']);?>">
+				<input type="input" id="tmdb_api_key" class="input w-100 submit-on-enter" placeholder="<?php p($l->t('Personal API key')); ?>" value="<?php p($_['tmdb_api_key']);?>">
 			</div>
 		</div>
 	</div>
@@ -86,17 +86,31 @@
 				<option value="lo">ຂີ້ຕົວະ</option>
 			</select>
 		</div>
+		<div class="spacer"></div>
 		<div>
 			<label for="file_name_structure"><?php p($l->t('Naming Structure')); ?></label>
 			<a href="https://github.com/j4ym0/nextcloud-tv-show-namer/tree/main#naming-guide" target="_blank" class="help"><?php p($l->t('Examples')); ?></a>
-			<input type="input" id="file_name_structure" class="input w-100" value="<?php p($_['file_name_structure']);?>">
+			<input type="input" id="file_name_structure" class="input w-100 submit-on-enter" value="<?php p($_['file_name_structure']);?>">
 		</div>
-		<div class="mar-top-20">
+		<div class="spacer"></div>
+		<div>
 			<label for="hide_matching"><?php p($l->t('Hide matching entries')); ?></label>
 			<label class="toggle a-right">
 				<input type="checkbox" name="hide_matching" id="hide_matching" class="setting_toggle" data-setting="hide_matching" <?php p($_['hide_matching']);?>>
 				<span class="slider"></span>
 			</label>
+		</div>
+		<div class="spacer"></div>
+		<div>
+			<label for="organise_into_folders"><?php p($l->t('Organise into folders')); ?></label>
+			<label class="toggle a-right">
+				<input type="checkbox" name="organise_into_folders" id="organise_into_folders" class="setting_toggle" data-setting="organise_into_folders" <?php p($_['organise_into_folders']);?>>
+				<span class="slider"></span>
+			</label>
+			<a href="https://github.com/j4ym0/nextcloud-tv-show-namer/tree/main#organise-folder-naming-guide" target="_blank" class="help padding-right-20"><?php p($l->t('Examples')); ?></a>
+		</div>
+		<div class="mar-top-10">
+			<input type="input" id="organise_folder_name" class="input w-100 submit-on-enter" value="<?php p($_['organise_folder_name']);?>">
 		</div>
 	</div>
 </div>
