@@ -21,6 +21,7 @@ OC.L10N.register(
     "Oops, something went wrong." : "Ups, noget gik galt.",
     "Updated your API Key" : "Din API-nøgle er opdateret",
     "Updated file naming structure" : "Strukturen for filnavne er opdateret",
+    "Updated organise folder name" : "Mappenavnet til organisering er opdateret",
     "Updated your preferred language" : "Dit foretrukne sprog er opdateret",
     "Updated your preference" : "Din præference er opdateret",
     "Enabled" : "Aktiveret",
@@ -57,6 +58,7 @@ OC.L10N.register(
     "Preferred Naming Language" : "Foretrukket sprog til navngivning",
     "Naming Structure" : "Struktur for navngivning",
     "Examples" : "Eksempler",
-    "Hide matching entries" : "Skjul poster, der passer"
+    "Hide matching entries" : "Skjul poster, der passer",
+    "Organise into folders" : "Organiser i mapper"
 },
 "nplurals=2; plural=(n != 1);");

@@ -12,6 +12,7 @@ OC.L10N.register(
     "Update" : "Bijwerken",
     "Episode not found" : "Aflevering niet gevonden",
     "Updated your API Key" : "Je API-sleutel is bijgewerkt",
+    "Updated organise folder name" : "Naam van de map voor ordenen bijgewerkt",
     "Enabled" : "Ingeschakeld",
     "Datasource" : "Databron",
     "Disabled" : "Uitgeschakeld",
@@ -22,6 +23,7 @@ OC.L10N.register(
     "Personal API key help" : "Persoonlijke API-sleutel hulp",
     "Personal API key" : "Persoonlijke API-sleutel",
     "Settings" : "Instellingen",
-    "Examples" : "Voorbeelden"
+    "Examples" : "Voorbeelden",
+    "Organise into folders" : "Ordenen in mappen"
 },
 "nplurals=2; plural=(n != 1);");

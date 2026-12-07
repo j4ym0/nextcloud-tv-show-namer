@@ -21,6 +21,7 @@ OC.L10N.register(
     "Oops, something went wrong." : "Vaat kus lops, midagi läks valesti.",
     "Updated your API Key" : "Sinu API võti on uuendatud",
     "Updated file naming structure" : "Failide nimetamise struktuur on uuendatud",
+    "Updated organise folder name" : "Hallatav kaustanimi on uuendatud",
     "Updated your preferred language" : "Sinu eelistatud keel on uuendatud",
     "Updated your preference" : "Sinu eelistus on uuendatud",
     "Enabled" : "Sisselülitatud",
@@ -57,6 +58,7 @@ OC.L10N.register(
     "Preferred Naming Language" : "Eelistatud nime keel",
     "Naming Structure" : "Nime loomise struktuur",
     "Examples" : "Näited",
-    "Hide matching entries" : "Peida sobituvad kirjed"
+    "Hide matching entries" : "Peida sobituvad kirjed",
+    "Organise into folders" : "Halda kaustade kaupa"
 },
 "nplurals=2; plural=(n != 1);");

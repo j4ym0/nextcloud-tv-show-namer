@@ -21,6 +21,7 @@ OC.L10N.register(
     "Oops, something went wrong." : "Oops, something went wrong.",
     "Updated your API Key" : "Updated your API Key",
     "Updated file naming structure" : "Updated file naming structure",
+    "Updated organise folder name" : "Updated organise folder name",
     "Updated your preferred language" : "Updated your preferred language",
     "Updated your preference" : "Updated your preference",
     "Enabled" : "Enabled",
@@ -57,6 +58,7 @@ OC.L10N.register(
     "Preferred Naming Language" : "Preferred Naming Language",
     "Naming Structure" : "Naming Structure",
     "Examples" : "Examples",
-    "Hide matching entries" : "Hide matching entries"
+    "Hide matching entries" : "Hide matching entries",
+    "Organise into folders" : "Organise into folders"
 },
 "nplurals=2; plural=(n != 1);");
