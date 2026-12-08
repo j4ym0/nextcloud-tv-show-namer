@@ -21,6 +21,7 @@ OC.L10N.register(
     "Oops, something went wrong." : "Ups, niečo sa pokazilo.",
     "Updated your API Key" : "Bol aktualizovaný váš API kľúč",
     "Updated file naming structure" : "Aktualizovaná štruktúra názvov súborov",
+    "Updated organise folder name" : "Aktualizovaný názov priečinka na usporiadanie",
     "Updated your preferred language" : "Jazyk podľa vašich preferencií bol aktualizovaný",
     "Updated your preference" : "Vaša preferencia bola aktualizovaná",
     "Enabled" : "Zapnuté",
@@ -57,6 +58,7 @@ OC.L10N.register(
     "Preferred Naming Language" : "Preferovaný jazyk pomenovania",
     "Naming Structure" : "Štruktúra názvov",
     "Examples" : "Príklady",
-    "Hide matching entries" : "Skryť nájdené záznamy"
+    "Hide matching entries" : "Skryť nájdené záznamy",
+    "Organise into folders" : "Usporiadať do priečinkov"
 },
 "nplurals=4; plural=(n % 1 == 0 && n == 1 ? 0 : n % 1 == 0 && n >= 2 && n <= 4 ? 1 : n % 1 != 0 ? 2: 3);");

@@ -21,6 +21,7 @@ OC.L10N.register(
     "Oops, something went wrong." : "Hoppsan, något gick fel.",
     "Updated your API Key" : "Uppdatera din API nyckel",
     "Updated file naming structure" : "Filnamnsstrukturen uppdaterades",
+    "Updated organise folder name" : "Mappnamnet för organisering har uppdaterats.",
     "Updated your preferred language" : "Ditt föredragna språk uppdaterades",
     "Updated your preference" : "Uppdatera dina preferenser",
     "Enabled" : "Aktiverad",
@@ -57,6 +58,7 @@ OC.L10N.register(
     "Preferred Naming Language" : "Föredraget språk för namngivning",
     "Naming Structure" : "Namngivningsstruktur",
     "Examples" : "Exempel",
-    "Hide matching entries" : "Dölj matchande poster"
+    "Hide matching entries" : "Dölj matchande poster",
+    "Organise into folders" : "Organisera i mappar"
 },
 "nplurals=2; plural=(n != 1);");
