@@ -19,6 +19,7 @@
     "Oops, something went wrong." : "糟糕，出了點問題。",
     "Updated your API Key" : "已更新您的 API 金鑰",
     "Updated file naming structure" : "已更新檔案命名結構",
+    "Updated organise folder name" : "已更新整理資料夾的名稱",
     "Updated your preferred language" : "已更新您的偏好語言",
     "Updated your preference" : "已更新偏好設定",
     "Enabled" : "已啟用",
@@ -55,6 +56,7 @@
     "Preferred Naming Language" : "偏好命名語言",
     "Naming Structure" : "命名結構",
     "Examples" : "範例",
-    "Hide matching entries" : "隱藏相符條目"
+    "Hide matching entries" : "隱藏相符條目",
+    "Organise into folders" : "整理至資料夾"
 },"pluralForm" :"nplurals=1; plural=0;"
 }
