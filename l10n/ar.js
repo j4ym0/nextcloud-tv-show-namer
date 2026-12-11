@@ -21,11 +21,13 @@ OC.L10N.register(
     "Oops, something went wrong." : "أوه، حدث خطأٌ ما.",
     "Updated your API Key" : "تمّ تحديث مفتاحك لـ API",
     "Updated file naming structure" : "تمّ تحديث بُنية مُسمّيَات الملفات naming structure",
+    "Updated organise folder name" : "تم تحديث اسم مجلد التنظيم",
     "Updated your preferred language" : "تم تحديث لغتك المفضلة",
     "Updated your preference" : "تمّ تحديث تفضيلاتك",
     "Enabled" : "مُفعّل",
     "Datasource" : "مصدر البيانات",
     "Disabled" : "مُعطّل",
+    "Data source now" : "مصدر البيانات الآن",
     "Unable rename the file" : "تعذّر تغيير تسمية الملف",
     "File is locked or in use" : "الملف مُقْفَلٌ أو قيد الاستخدام",
     "File path invalid" : "مسار الملف غير صحيح",
@@ -56,6 +58,7 @@ OC.L10N.register(
     "Preferred Naming Language" : "لغة التسمية المفضلة",
     "Naming Structure" : "بُنيَة المُسمّيات Naming Structure",
     "Examples" : "أمثلة",
-    "Hide matching entries" : "أخْفِ المداخِل المُطابِقة matching entries"
+    "Hide matching entries" : "أخْفِ المداخِل المُطابِقة matching entries",
+    "Organise into folders" : "التنظيم في مجلدات"
 },
 "nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;");
