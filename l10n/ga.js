@@ -21,6 +21,7 @@ OC.L10N.register(
     "Oops, something went wrong." : "Úps, chuaigh rud éigin mícheart.",
     "Updated your API Key" : "Nuashonraíodh d'Eochair API",
     "Updated file naming structure" : "Struchtúr ainmniúcháin comhad nuashonraithe",
+    "Updated organise folder name" : "Ainm fillteáin eagrúcháin nuashonraithe",
     "Updated your preferred language" : "Nuashonraíodh do rogha teanga",
     "Updated your preference" : "Nuashonraíodh do rogha",
     "Enabled" : "Cumasaithe",
@@ -57,6 +58,7 @@ OC.L10N.register(
     "Preferred Naming Language" : "Teanga Ainmnithe Roghnaithe",
     "Naming Structure" : "Struchtúr Ainmniúcháin",
     "Examples" : "Samplaí",
-    "Hide matching entries" : "Folaigh iontrálacha meaitseála"
+    "Hide matching entries" : "Folaigh iontrálacha meaitseála",
+    "Organise into folders" : "Eagraigh i bhfillteáin"
 },
 "nplurals=5; plural=(n==1 ? 0 : n==2 ? 1 : n<7 ? 2 : n<11 ? 3 : 4);");
