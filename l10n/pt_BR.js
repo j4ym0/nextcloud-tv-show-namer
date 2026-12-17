@@ -21,6 +21,7 @@ OC.L10N.register(
     "Oops, something went wrong." : "Opa, algo deu errado.",
     "Updated your API Key" : "Sua chave de API foi atualizada",
     "Updated file naming structure" : "A estrutura de nomenclatura de arquivos foi atualizada",
+    "Updated organise folder name" : "Atualizou o nome da pasta de organização",
     "Updated your preferred language" : "O seu idioma preferido foi atualizado",
     "Updated your preference" : "A sua preferência foi atualizada",
     "Enabled" : "Ativado",
@@ -57,6 +58,7 @@ OC.L10N.register(
     "Preferred Naming Language" : "Idioma de nomenclatura preferido",
     "Naming Structure" : "Estrutura de nomenclatura",
     "Examples" : "Exemplos",
-    "Hide matching entries" : "Ocultar entradas correspondentes"
+    "Hide matching entries" : "Ocultar entradas correspondentes",
+    "Organise into folders" : "Organizar em pastas"
 },
 "nplurals=3; plural=(n == 0 || n == 1) ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;");
