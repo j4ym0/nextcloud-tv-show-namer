@@ -39,7 +39,7 @@ OC.L10N.register(
     "Folder does not exist" : "Mappen finns inte",
     "TV Show Namer" : "Namnge TV-serier",
     "Organise your TV shows" : "Ordna dina TV-serier",
-    "TV show namer organises your TV shows, series and seasons into a standard format. It uses themoviedb.org and thetvdb.com to scrape TV information to organise your files.\n\nRename files from “some.show.s01e03.avi” To “Some Show - S01E01 - Episode Name.avi” easily" : "Namnge TV-serier ordnar dina TV-serier, serier och säsonger i ett standardformat. Appen använder themoviedb.org och thetvdb.com för att hämta TV-information och ordna dina filer.\n\nByt enkelt namn på filer från ”some.show.s01e03.avi” till ”Some Show - S01E01 - Episode Name.avi”",
+    "TV show namer organises your TV shows, series and seasons into a standard format. It uses themoviedb.org and thetvdb.com to scrape TV information to organise your files.\n\nRename files from “some.show.s01e03.avi” To “Some Show - S01E01 - Episode Name.avi” easily" : "TV Show Namer ordnar dina TV-serier och säsonger i ett standardformat.",
     "Please wait" : "Vänta",
     "Scan Folder" : "Genomsök katalog",
     "Choose a folder to start" : "Välj en katalog för att starta",
