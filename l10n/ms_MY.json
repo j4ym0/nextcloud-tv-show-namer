@@ -1,6 +1,8 @@
 { "translations": {
     "Open {show_name}" : "Buka{show_name}",
+    "Next" : "Seterusnya",
     "Update" : "Kemaskini",
+    "Disabled" : "Dinyahdayakan",
     "Search" : "Search",
     "Settings" : "Tetapan"
 },"pluralForm" :"nplurals=1; plural=0;"
