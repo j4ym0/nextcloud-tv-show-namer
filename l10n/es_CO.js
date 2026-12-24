@@ -2,6 +2,7 @@ OC.L10N.register(
     "tvshownamer",
     {
     "Open {show_name}" : "Abrir {Nombre_de_archivo}",
+    "Next" : "Siguiente",
     "Select" : "Seleccionar",
     "Update" : "Actualizar",
     "Enabled" : "Habilitado",

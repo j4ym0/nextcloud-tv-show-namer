@@ -1,6 +1,7 @@
 OC.L10N.register(
     "tvshownamer",
     {
+    "Next" : "Siguiente",
     "Select" : "Seleccionar",
     "Update" : "Actualizar",
     "Please wait" : "Por favor aguarda",

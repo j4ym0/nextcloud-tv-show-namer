@@ -10,6 +10,7 @@ OC.L10N.register(
     "{show_name} poster, click to open the show in a new window" : "{nombre_mostrar} póster, haz clic para abrir el show en una nueva ventana",
     "Open {show_name}" : "Abrir {show_name}",
     "Not this one?" : "¿No es este?",
+    "Next" : "Siguiente",
     "Select All" : "Seleccionar todo",
     "File Name" : "Nombre de Archivo",
     "Update Selected" : "Actualizar seleccionado",

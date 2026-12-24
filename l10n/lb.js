@@ -1,6 +1,7 @@
 OC.L10N.register(
     "tvshownamer",
     {
+    "Next" : "Weider",
     "Select" : "Auswielen",
     "Update" : "Aktualiséieren",
     "Enabled" : "Aktivéiert",

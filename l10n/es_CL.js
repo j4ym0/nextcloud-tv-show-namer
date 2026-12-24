@@ -2,6 +2,7 @@ OC.L10N.register(
     "tvshownamer",
     {
     "Open {show_name}" : "Abrir {show_name}",
+    "Next" : "Siguiente",
     "Enabled" : "Habilitado",
     "Disabled" : "Deshabilitado",
     "Please wait" : "Por favor aguarda",

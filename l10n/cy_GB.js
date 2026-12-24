@@ -2,6 +2,7 @@ OC.L10N.register(
     "tvshownamer",
     {
     "Open {show_name}" : "Agor {show_name}",
+    "Next" : "Nesaf",
     "Update" : "Diweddaru",
     "Search" : "Chwilio",
     "Settings" : "Gosodiadau"
