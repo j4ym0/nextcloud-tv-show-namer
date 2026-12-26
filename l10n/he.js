@@ -2,6 +2,7 @@ OC.L10N.register(
     "tvshownamer",
     {
     "Open {show_name}" : "פתיחה (שם קובץ)",
+    "Next" : "הבא",
     "File Name" : "שם קובץ",
     "Select" : "בחר",
     "Update" : "עדכון",
