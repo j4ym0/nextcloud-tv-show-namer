@@ -40,7 +40,7 @@ OC.L10N.register(
     "TV Show Namer" : "電視節目命名程式",
     "Organise your TV shows" : "整理您的電視節目",
     "TV show namer organises your TV shows, series and seasons into a standard format. It uses themoviedb.org and thetvdb.com to scrape TV information to organise your files.\n\nRename files from “some.show.s01e03.avi” To “Some Show - S01E01 - Episode Name.avi” easily" : "電視節目命名程式將您的電視節目、連續劇與節目季別整理成標準格式。其使用 themoviedb.org 與 thetvdb.com 擷取電視資訊來整理您的檔案。\n\n輕鬆將檔案從「some.show.s01e03.avi」重新命名為「Some Show - S01E01 - Episode Name.avi」。",
-    "Please wait" : "請稍後",
+    "Please wait" : "請稍候",
     "Scan Folder" : "掃描資料夾",
     "Choose a folder to start" : "選擇要開始的資料夾",
     "Change data source to" : "變更資料來源為",

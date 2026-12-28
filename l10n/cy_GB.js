@@ -4,6 +4,7 @@ OC.L10N.register(
     "Open {show_name}" : "Agor {show_name}",
     "Next" : "Nesaf",
     "Update" : "Diweddaru",
+    "Disabled" : "Disabled",
     "Search" : "Chwilio",
     "Settings" : "Gosodiadau"
 },

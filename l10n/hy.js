@@ -4,6 +4,7 @@ OC.L10N.register(
     "Open {show_name}" : "Բացել {նիշքիանուն}",
     "Select" : "Նշել",
     "Update" : "Թարմացնել",
+    "Disabled" : "Disabled",
     "Search" : "Search",
     "Settings" : "Կարգավորումներ"
 },

@@ -6,6 +6,7 @@ OC.L10N.register(
     "Select" : "Tanlash",
     "Update" : "Yangilash",
     "Enabled" : "Yoqilgan",
+    "Disabled" : "Disabled",
     "Data Source" : "Ma'lumotlar manbai",
     "Enable" : "Yoqish",
     "Search" : "Qidirish",

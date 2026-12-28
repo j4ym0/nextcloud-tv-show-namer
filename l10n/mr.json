@@ -1,0 +1,6 @@
+{ "translations": {
+    "Open {show_name}" : "उघडा {show_name}",
+    "Disabled" : "Disabled",
+    "Settings" : "सेटिंग"
+},"pluralForm" :"nplurals=2; plural=(n != 1);"
+}

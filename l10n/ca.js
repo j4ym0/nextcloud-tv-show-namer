@@ -39,7 +39,7 @@ OC.L10N.register(
     "Folder does not exist" : "La carpeta no existeix",
     "TV Show Namer" : "TV Show Namer",
     "Organise your TV shows" : "Organitzeu les vostres sèries de televisió",
-    "TV show namer organises your TV shows, series and seasons into a standard format. It uses themoviedb.org and thetvdb.com to scrape TV information to organise your files.\n\nRename files from “some.show.s01e03.avi” To “Some Show - S01E01 - Episode Name.avi” easily" : "TV Show Namer organitza els vostres programes de televisió, sèries i temporades en un format estàndard. Utilitza themoviedb.org i thetvdb.com per extreure informació televisiva i organitzar els fitxers.\n\nCanvieu fàcilment el nom dels fitxers de «some.show.s01e03.avi» a «Some Show - S01E01 - Episode Name.avi»",
+    "TV show namer organises your TV shows, series and seasons into a standard format. It uses themoviedb.org and thetvdb.com to scrape TV information to organise your files.\n\nRename files from “some.show.s01e03.avi” To “Some Show - S01E01 - Episode Name.avi” easily" : "TV Show Namer organitza els vostres programes de televisió, sèries i temporades en un format estàndard. Utilitza themoviedb.org i thetvdb.com per a extreure informació televisiva i organitzar els fitxers.\n\nCanvieu fàcilment el nom dels fitxers de «some.show.s01e03.avi» a «Some Show - S01E01 - Episode Name.avi»",
     "Please wait" : "Espereu si us plau",
     "Scan Folder" : "Escaneja la carpeta",
     "Choose a folder to start" : "Trieu una carpeta per començar",

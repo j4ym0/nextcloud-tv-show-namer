@@ -4,6 +4,7 @@ OC.L10N.register(
     "Next" : "Siguiente",
     "Select" : "Seleccionar",
     "Update" : "Actualizar",
+    "Disabled" : "Disabled",
     "Please wait" : "Por favor aguarda",
     "Search" : "Buscar",
     "Settings" : "Ajustes"

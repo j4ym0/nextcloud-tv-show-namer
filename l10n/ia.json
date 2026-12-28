@@ -3,6 +3,7 @@
     "Select" : "Selectionar",
     "Update" : "Actualisation",
     "Enabled" : "Activate",
+    "Disabled" : "Disabled",
     "Search" : "Cercar",
     "Settings" : "Configurationes"
 },"pluralForm" :"nplurals=2; plural=(n != 1);"

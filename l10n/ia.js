@@ -5,6 +5,7 @@ OC.L10N.register(
     "Select" : "Selectionar",
     "Update" : "Actualisation",
     "Enabled" : "Activate",
+    "Disabled" : "Disabled",
     "Search" : "Cercar",
     "Settings" : "Configurationes"
 },

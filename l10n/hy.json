@@ -2,6 +2,7 @@
     "Open {show_name}" : "Բացել {նիշքիանուն}",
     "Select" : "Նշել",
     "Update" : "Թարմացնել",
+    "Disabled" : "Disabled",
     "Search" : "Search",
     "Settings" : "Կարգավորումներ"
 },"pluralForm" :"nplurals=2; plural=(n != 1);"
